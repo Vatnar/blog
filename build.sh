@@ -1,3 +1,3 @@
 #!/bin/bash
 set -e
-./blog-tool blog-pages blog
+./scripts/blog-tool blog-pages blog
