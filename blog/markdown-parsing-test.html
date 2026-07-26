@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Markdown parsing test</title>
+    <meta name="description" content="This is a test description">
+    <meta name="author" content="Peter Andersson">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="canonical" href="https://example.com/blog/parsing-markdown-safely-in-odin">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Markdown parsing test">
+    <meta property="og:description" content="This is a test description">
+    <meta property="og:url" content="https://example.com/blog/parsing-markdown-safely-in-odin">
+    <meta property="og:image" content="https://example.com/og/parsing-markdown-safely-in-odin.png">
+    <meta property="og:site_name" content="Vatnar">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Markdown parsing test">
+    <meta name="twitter:description" content="This is a test description">
+    <meta name="twitter:image" content="https://example.com/og/parsing-markdown-safely-in-odin.png">
+
+
+    <link id="hljs-theme" rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+    <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --pre-bg: #f5f5f5;
+      --pre-border: rgba(0, 0, 0, 0.10);
+      --link: #d97706;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --text: #e6e6e6;
+      --pre-bg: #151922;
+      --pre-border: rgba(255, 255, 255, 0.10);
+      --link: #f59e0b;
+    }
+    body {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font: 16px/1.7 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+    }
+    a { color: var(--link); }
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      border-radius: 8px;
+      background: var(--pre-bg);
+      border: 1px solid var(--pre-border);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    code {
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+    }
+    pre code.hljs {
+      display: block;
+      padding: 0;
+      background: transparent;
+    }
+    img { max-width: 100%; height: auto; border-radius: 8px; }
+    #theme-toggle-container {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 100;
+    }
+    #theme-toggle {
+      background: var(--pre-bg);
+      border: 1px solid var(--pre-border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    #theme-toggle:hover { opacity: 0.8; }
+    .icon-sun, .icon-moon { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    .site-nav { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--pre-border); }
+    .site-nav a { text-decoration: none; font-size: 0.95em; color: var(--link); }
+    .site-nav a:hover { text-decoration: underline; }
+    footer { margin-top: 48px; text-align: center; font-size: 0.85em; opacity: 0.7; }
+    footer p { margin: 6px 0; }
+    footer a { color: var(--link); }
+    </style>
+    <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');</script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Markdown parsing test",
+      "description": "This is a test description",
+      "author": %!(MISSING CLOSE BRACE)@type": "Person", "name": "Peter Andersson"},
+      "mainEntityOfPage": "https://example.com/blog/parsing-markdown-safely-in-odin",
+      "image": "https://example.com/og/parsing-markdown-safely-in-odin.png",
+      "datePublished": "2026-07-26",
+      "dateModified": "2026-07-26"
+    }
+    </script>
+</head>
+<body>
+<div id="theme-toggle-container">
+    <button id="theme-toggle" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+</div>
+<nav class="site-nav"><a href="../index.html">&larr; All Posts</a></nav>
+<h1 data-sourcepos="2:1-2:25">This is a markdown file</h1>
+<p data-sourcepos="3:1-3:28">Now im writing some markdown</p>
+<h2 data-sourcepos="5:1-5:20">Some example odin</h2>
+<p data-sourcepos="7:1-7:64">Underneath you can see some example odin code which is rendered.</p>
+<pre data-sourcepos="9:1-17:3"><code class="language-odin">package main
+
+import &quot;core:fmt&quot;
+
+main :: proc () {
+    fmt.println(&quot;Hellope world!&quot;)
+}
+</code></pre>
+<p data-sourcepos="19:1-20:17">In addition to rendering odin it can also render other languages such as cmake.
+$x^2 + y^2 = z^2$</p>
+<p data-sourcepos="22:1-22:55">$$\int_{-\infty}^{\infty} e^{-x^2} , dx = \sqrt{\pi}$$</p>
+<p data-sourcepos="24:1-28:2">$$
+\begin{equation}
+E = mc^2
+\end{equation}
+$$</p>
+<p data-sourcepos="30:1-30:16"><em>CMakeLists.txt</em></p>
+<pre data-sourcepos="31:1-100:3"><code class="language-cmake">file(DOWNLOAD
+        https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.43.1/get_cpm.cmake
+        ${CMAKE_BINARY_DIR}/cmake/get_cpm.cmake
+        SHOW_PROGRESS
+)
+include(${CMAKE_BINARY_DIR}/cmake/get_cpm.cmake)
+
+##~ Dependencies
+CPMAddPackage(
+        NAME glm
+        GITHUB_REPOSITORY g-truc/glm
+        GIT_TAG 1.0.3
+)
+
+CPMAddPackage(
+        NAME imgui
+        GITHUB_REPOSITORY ocornut/imgui
+        GIT_TAG v1.92.8
+)
+if (imgui_ADDED)
+    add_library(imgui STATIC
+            &quot;${imgui_SOURCE_DIR}/imgui.cpp&quot;
+            &quot;${imgui_SOURCE_DIR}/imgui_draw.cpp&quot;
+            &quot;${imgui_SOURCE_DIR}/imgui_demo.cpp&quot;
+            &quot;${imgui_SOURCE_DIR}/imgui_tables.cpp&quot;
+            &quot;${imgui_SOURCE_DIR}/imgui_widgets.cpp&quot;
+
+            &quot;${imgui_SOURCE_DIR}/backends/imgui_impl_glfw.cpp&quot;
+            &quot;${imgui_SOURCE_DIR}/backends/imgui_impl_vulkan.cpp&quot;
+    )
+
+    target_include_directories(imgui PUBLIC
+            &quot;${imgui_SOURCE_DIR}&quot;
+            &quot;${imgui_SOURCE_DIR}/backends&quot;
+    )
+
+    target_compile_definitions(imgui PRIVATE IMGUI_DEFINE_MATH_OPERATORS)
+
+    target_link_libraries(imgui PRIVATE glfw vulkan)
+endif ()
+
+CPMAddPackage(
+        NAME stb
+        GITHUB_REPOSITORY nothings/stb
+        GIT_TAG master
+        DOWNLOAD_ONLY YES
+)
+
+if (stb_ADDED)
+    add_library(stb INTERFACE)
+    target_include_directories(stb INTERFACE
+            &quot;${stb_SOURCE_DIR}&quot;
+    )
+endif ()
+CPMAddPackage(
+        NAME tinyobjloader
+        GITHUB_REPOSITORY tinyobjloader/tinyobjloader
+        VERSION 1.0.6
+        DOWNLOAD_ONLY YES
+)
+
+if (tinyobjloader_ADDED)
+    add_library(tinyobjloader INTERFACE)
+    target_include_directories(tinyobjloader INTERFACE
+            &quot;${tinyobjloader_SOURCE_DIR}&quot;
+    )
+endif ()
+
+</code></pre>
+<footer>
+    <p>&copy; 2026 Peter Vatnar Andersson</p>
+    <p>GitHub: <a href="https://github.com/Vatnar">Vatnar</a> &mdash; Discord: vatnar</p>
+</footer>
+<script>
+(function() {
+  var defaultTheme = 'light';
+  var theme = localStorage.getItem('theme') || defaultTheme;
+  var btn = document.getElementById('theme-toggle');
+  var hljsLink = document.getElementById('hljs-theme');
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('theme', t);
+    if (btn) btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    if (hljsLink) hljsLink.href = t === 'dark'
+      ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css'
+      : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css';
+  }
+  setTheme(theme);
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme');
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script src="https://unpkg.com/highlightjs-odinlang@1.4.0/dist/odin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/cmake.min.js"></script>
+<script>
+hljs.highlightAll();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: '$$', right: '$$', display: true},
+    {left: '$', right: '$', display: false},
+    {left: '\\begin{equation}', right: '\\end{equation}', display: true},
+    {left: '\\begin{align}', right: '\\end{align}', display: true},
+    {left: '\\begin{alignat}', right: '\\end{alignat}', display: true},
+    {left: '\\begin{gather}', right: '\\end{gather}', display: true},
+    {left: '\\begin{CD}', right: '\\end{CD}', display: true},
+    {left: '\\begin{equation*}', right: '\\end{equation*}', display: true},
+    {left: '\\begin{align*}', right: '\\end{align*}', display: true},
+    {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "site_name": "Vatnar",
+  "site_description": "Blog about programming, graphics, and game development.",
+  "lang": "en",
+  "theme_color": "#ffffff",
+  "default_author": "Peter Vatnar Andersson",
+  "default_og_image": "",
+  "robots": "index,follow",
+  "default_theme": "light"
+}
